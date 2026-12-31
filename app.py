@@ -9,8 +9,7 @@ import os
 # =========================================================
 
 app = Flask(__name__)
-
-app.secret_key = "farmtools_secret_key"
+app.secret_key = os.environ.get("SECRET_KEY", "farmtools_secret_key")
 
 
 # =========================================================
@@ -18,12 +17,12 @@ app.secret_key = "farmtools_secret_key"
 # =========================================================
 
 def get_db():
-
     return pymysql.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="farmtools",
+        host=os.environ.get("DB_HOST", "localhost"),
+        user=os.environ.get("DB_USER", "root"),
+        password=os.environ.get("DB_PASSWORD", ""),
+        database=os.environ.get("DB_NAME", "farmtools"),
+        port=int(os.environ.get("DB_PORT", "3306")),
         cursorclass=pymysql.cursors.DictCursor
     )
 
