@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/checkout.css') }}">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7f5;
+        }
+
+
+        /* =========================
+           CHECKOUT BOX
+        ========================= */
+
+        .checkout-box {
+            width: 90%;
+            max-width: 600px;
+            margin: 25px auto;
+            background: #ffffff;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+
+        /* =========================
+           TITLE
+        ========================= */
+
+        .checkout-box h2 {
+            text-align: center;
+            color: #2e7d32;
+            margin-top: 0;
+            margin-bottom: 22px;
+            font-size: 25px;
+        }
+
+        .section-title {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 14px;
+        }
+
+
+        /* =========================
+           ADDRESS LIST
+        ========================= */
+
+        .address-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .address-card {
+            position: relative;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 13px 45px 13px 45px;
+            background: #ffffff;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .address-card:hover {
+            border-color: #4caf50;
+            box-shadow: 0 3px 10px rgba(76,175,80,0.12);
+        }
+
+        .address-card.selected {
+            border-color: #2e7d32;
+            background: #f4fff4;
+        }
+
+
+        /* RADIO */
+
+        .address-radio {
+            position: absolute;
+            right: 18px;
+            top: 18px;
+            width: 19px;
+            height: 19px;
+            cursor: pointer;
+        }
+
+
+        /* SAVED LABEL */
+
+        .saved-label {
+            display: inline-block;
+            margin-bottom: 5px;
+            padding: 3px 8px;
+            border-radius: 5px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+
+        /* NAME */
+
+        .address-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 5px;
+        }
+
+
+        /* ADDRESS */
+
+        .address-text {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.4;
+            margin-bottom: 3px;
+        }
+
+
+        /* PHONE */
+
+        .address-phone {
+            font-size: 13px;
+            color: #444;
+            margin-top: 5px;
+        }
+
+
+        /* =========================
+           PLACE ORDER
+        ========================= */
+
+        .place-order-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #2e7d32;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .place-order-btn:hover {
+            background: #256628;
+        }
+
+
+        /* =========================
+           ADD NEW ADDRESS BUTTON
+        ========================= */
+
+        .add-address-btn {
+            width: 100%;
+            padding: 11px;
+            margin-top: 12px;
+            border: 2px solid #2e7d32;
+            border-radius: 8px;
+            background: white;
+            color: #2e7d32;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .add-address-btn:hover {
+            background: #f0fff0;
+        }
+
+
+        /* =========================
+           CHECKOUT NAVIGATION BUTTONS
+        ========================= */
+
+        .checkout-navigation {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .checkout-nav-btn {
+            flex: 1;
+            padding: 11px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            display: block;
+        }
+
+        .back-cart-btn {
+            background: #eeeeee;
+            color: #333;
+        }
+
+        .back-cart-btn:hover {
+            background: #dddddd;
+        }
+
+        .continue-shopping-btn {
+            background: #2e7d32;
+            color: white;
+        }
+
+        .continue-shopping-btn:hover {
+            background: #256628;
+        }
+
+
+        /* =========================
+           NO ADDRESS
+        ========================= */
+
+        .no-address {
+            padding: 15px;
+            border-radius: 9px;
+            background: #fff8e1;
+            border: 1px solid #f0d98c;
+            color: #6d5b16;
+            text-align: center;
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           MODAL BACKGROUND
+        ========================= */
+
+        .modal {
+            display: none;
+
+            position: fixed;
+
+            z-index: 9999;
+
+            left: 0;
+            top: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background: rgba(0,0,0,0.55);
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 15px;
+        }
+
+
+        /* =========================
+           MODAL BOX
+        ========================= */
+
+        .modal-content {
+            background: white;
+
+            width: 100%;
+            max-width: 500px;
+
+            max-height: 90vh;
+
+            overflow-y: auto;
+
+            padding: 22px;
+
+            border-radius: 14px;
+
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+
+            animation: modalOpen 0.25s ease;
+        }
+
+
+        @keyframes modalOpen {
+
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* =========================
+           MODAL HEADER
+        ========================= */
+
+        .modal-header {
+            margin-bottom: 18px;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            text-align: center;
+            color: #2e7d32;
+            font-size: 22px;
+        }
+
+
+        /* =========================
+           FORM
+        ========================= */
+
+        input,
+        textarea,
+        select {
+
+            width: 100%;
+
+            padding: 10px;
+
+            margin-bottom: 12px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 7px;
+
+            font-size: 14px;
+
+            outline: none;
+        }
+
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+
+            border-color: #2e7d32;
+
+            box-shadow:
+                0 0 0 2px rgba(46,125,50,0.08);
+        }
+
+
+        textarea {
+
+            min-height: 80px;
+
+            resize: vertical;
+        }
+
+
+        /* =========================
+           SAVE ADDRESS
+        ========================= */
+
+        .save-address-btn {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #2e7d32;
+
+            color: white;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .save-address-btn:hover {
+            background: #256628;
+        }
+
+
+        /* =========================
+           CANCEL
+        ========================= */
+
+        .cancel-btn {
+
+            width: 100%;
+
+            padding: 10px;
+
+            margin-top: 8px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #777;
+
+            color: white;
+
+            font-size: 14px;
+
+            cursor: pointer;
+        }
+
+        .cancel-btn:hover {
+            background: #666;
+        }
+
+
+        /* =========================
+           TOTAL
+        ========================= */
+
+        .total-amount {
+
+            margin-top: 15px;
+
+            padding: 13px;
+
+            text-align: center;
+
+            border-radius: 9px;
+
+            background: #f5f5f5;
+        }
+
+        .total-amount h3 {
+
+            margin: 0;
+
+            color: #2e7d32;
+
+            font-size: 18px;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            .checkout-box {
+
+                width: 94%;
+
+                padding: 18px;
+
+                margin: 15px auto;
+            }
+
+            .checkout-box h2 {
+                font-size: 23px;
+            }
+
+            .address-card {
+                padding: 12px 40px 12px 40px;
+            }
+
+            .modal-content {
+                padding: 18px;
+            }
+
+            .checkout-navigation {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="checkout-box">
+
+
+    <!-- CHECKOUT TITLE -->
+
+    <h2>
+        Checkout
+    </h2>
+
+
+    <!-- ADDRESS TITLE -->
+
+    <h3 class="section-title">
+        Select Delivery Address
+    </h3>
+
+
+    <!-- SAVED ADDRESSES -->
+
+    {% if saved_addresses %}
+
+        <form method="POST"
+              onsubmit="return validateAddressSelection()">
+
+
+            <div class="address-list">
+
+
+                {% for saved in saved_addresses %}
+
+                    <label class="address-card"
+                           onclick="selectAddress(this)">
+
+
+                        <!-- RADIO -->
+
+                        <input
+                            type="radio"
+                            class="address-radio"
+                            name="address_id"
+                            value="{{ saved.address_id }}"
+                            {% if loop.first %}checked{% endif %}
+                        >
+
+
+                        <!-- SAVED LABEL -->
+
+                        <div class="saved-label">
+                            Saved Address
+                        </div>
+
+
+                        <!-- NAME -->
+
+                        <div class="address-name">
+                            {{ saved.full_name }}
+                        </div>
+
+
+                        <!-- ADDRESS -->
+
+                        <div class="address-text">
+                            {{ saved.address }}
+                        </div>
+
+
+                        <!-- CITY -->
+
+                        <div class="address-text">
+                            {{ saved.city }} - {{ saved.pincode }}
+                        </div>
+
+
+                        <!-- PHONE -->
+
+                        <div class="address-phone">
+                            📞 {{ saved.phone }}
+                        </div>
+
+
+                    </label>
+
+                {% endfor %}
+
+
+            </div>
+
+
+            <!-- PLACE ORDER -->
+
+            <button
+                type="submit"
+                class="place-order-btn">
+
+                Continue to Payment
+
+            </button>
+
+
+        </form>
+
+
+    {% else %}
+
+
+        <!-- NO ADDRESS -->
+
+        <div class="no-address">
+
+            No saved address found.<br>
+
+            Please add a new delivery address.
+
+        </div>
+
+
+    {% endif %}
+
+
+    <!-- ADD NEW ADDRESS -->
+
+    <button
+        type="button"
+        class="add-address-btn"
+        onclick="showNewAddress()">
+
+        + Add New Address
+
+    </button>
+
+
+    <!-- =========================
+         BACK / CONTINUE OPTIONS
+    ========================= -->
+
+    <div class="checkout-navigation">
+
+        <a href="/cart"
+           class="checkout-nav-btn back-cart-btn">
+
+            🛒 Back to Cart
+
+        </a>
+
+
+        <a href="/products"
+           class="checkout-nav-btn continue-shopping-btn">
+
+            🛍️ Continue Shopping
+
+        </a>
+
+    </div>
+
+
+    <!-- =========================
+         NEW ADDRESS MODAL
+    ========================= -->
+
+    <div id="newAddressModal"
+         class="modal">
+
+
+        <div class="modal-content">
+
+
+            <!-- MODAL TITLE -->
+
+            <div class="modal-header">
+
+                <h3>
+                    Add New Address
+                </h3>
+
+            </div>
+
+
+            <!-- ADDRESS FORM -->
+
+            <form method="POST"
+                  onsubmit="return validateCheckout()">
+
+
+                <!-- FULL NAME -->
+
+                <input
+                    type="text"
+                    name="customer_name"
+                    id="customer_name"
+                    placeholder="Full Name"
+                    required
+                    pattern="[A-Za-z ]+"
+                    title="Full Name मध्ये फक्त letters आणि spaces असावेत"
+                    oninput="this.value=this.value.replace(/[^A-Za-z ]/g,'')"
+                >
+
+
+                <!-- PHONE -->
+
+                <input
+                    type="tel"
+                    name="phone"
+                    id="phone"
+                    placeholder="Phone Number"
+                    required
+                    maxlength="10"
+                    pattern="[0-9]{10}"
+                    title="Mobile Number मध्ये 10 digits असावेत"
+                    oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+                >
+
+
+                <!-- ADDRESS -->
+
+                <textarea
+                    name="address"
+                    id="address"
+                    placeholder="Full Address"
+                    required></textarea>
+
+
+                <!-- CITY -->
+
+                <select
+                    name="city"
+                    id="city"
+                    required>
+
+                    <option value="">
+                        Select City
+                    </option>
+
+                    <option value="Sawantwadi">Sawantwadi</option>
+                    <option value="Kudal">Kudal</option>
+                    <option value="Malvan">Malvan</option>
+                    <option value="Vengurla">Vengurla</option>
+                    <option value="Kankavli">Kankavli</option>
+                    <option value="Ratnagiri">Ratnagiri</option>
+                    <option value="Kolhapur">Kolhapur</option>
+                    <option value="Sangli">Sangli</option>
+                    <option value="Satara">Satara</option>
+                    <option value="Pune">Pune</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Thane">Thane</option>
+                    <option value="Nashik">Nashik</option>
+                    <option value="Nagpur">Nagpur</option>
+                    <option value="Solapur">Solapur</option>
+                    <option value="Aurangabad">Aurangabad</option>
+                    <option value="Jalgaon">Jalgaon</option>
+                    <option value="Nanded">Nanded</option>
+                    <option value="Latur">Latur</option>
+                    <option value="Akola">Akola</option>
+                    <option value="Amravati">Amravati</option>
+
+                </select>
+
+
+                <!-- PINCODE -->
+
+                <input
+                    type="text"
+                    name="pincode"
+                    id="pincode"
+                    placeholder="Pincode"
+                    required
+                    maxlength="6"
+                    pattern="[0-9]{6}"
+                    title="Pincode मध्ये 6 digits असावेत"
+                    oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+                >
+
+
+                <!-- SAVE ADDRESS -->
+
+                <button
+                    type="submit"
+                    class="save-address-btn">
+
+                    Save Address & Place Order
+
+                </button>
+
+
+                <!-- CANCEL -->
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    onclick="hideNewAddress()">
+
+                    Cancel
+
+                </button>
+
+
+            </form>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- TOTAL -->
+
+    <div class="total-amount">
+
+        <h3>
+            Total Amount : ₹{{ total }}
+        </h3>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+/* =========================
+   SELECT ADDRESS
+========================= */
+
+function selectAddress(card) {
+
+    let allCards =
+        document.querySelectorAll(".address-card");
+
+
+    allCards.forEach(function(item) {
+
+        item.classList.remove("selected");
+
+    });
+
+
+    card.classList.add("selected");
+
+
+    let radio =
+        card.querySelector("input[type='radio']");
+
+
+    radio.checked = true;
+
+}
+
+
+/* =========================
+   DEFAULT ADDRESS
+========================= */
+
+window.onload = function() {
+
+    let firstRadio =
+        document.querySelector(
+            ".address-radio:checked"
+        );
+
+
+    if (firstRadio) {
+
+        let firstCard =
+            firstRadio.closest(".address-card");
+
+
+        firstCard.classList.add("selected");
+
+    }
+
+};
+
+
+/* =========================
+   VALIDATE SAVED ADDRESS
+========================= */
+
+function validateAddressSelection() {
+
+    let selected =
+        document.querySelector(
+            'input[name="address_id"]:checked'
+        );
+
+
+    if (!selected) {
+
+        alert(
+            "Please select a delivery address."
+        );
+
+        return false;
+
+    }
+
+
+    return true;
+
+}
+
+
+/* =========================
+   SHOW NEW ADDRESS MODAL
+========================= */
+
+function showNewAddress() {
+
+    document.getElementById(
+        "newAddressModal"
+    ).style.display = "flex";
+
+}
+
+
+/* =========================
+   HIDE NEW ADDRESS MODAL
+========================= */
+
+function hideNewAddress() {
+
+    document.getElementById(
+        "newAddressModal"
+    ).style.display = "none";
+
+}
+
+
+/* =========================
+   CLICK OUTSIDE MODAL
+========================= */
+
+window.addEventListener("click", function(event) {
+
+    let modal =
+        document.getElementById("newAddressModal");
+
+
+    /*
+       जर modal च्या बाहेर click झाला
+       तर modal बंद होईल
+    */
+
+    if (event.target === modal) {
+
+        hideNewAddress();
+
+    }
+
+});
+
+
+/* =========================
+   ESC KEY
+========================= */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Escape") {
+
+            hideNewAddress();
+
+        }
+
+    }
+);
+
+
+/* =========================
+   VALIDATE NEW ADDRESS
+========================= */
+
+function validateCheckout() {
+
+
+    /* FULL NAME */
+
+    let name =
+        document.getElementById(
+            "customer_name"
+        ).value.trim();
+
+
+    let namePattern =
+        /^[A-Za-z ]+$/;
+
+
+    if (!namePattern.test(name)) {
+
+        alert(
+            "Please enter a valid Full Name."
+        );
+
+        return false;
+
+    }
+
+
+    /* PHONE */
+
+    let phone =
+        document.getElementById(
+            "phone"
+        ).value.trim();
+
+
+    let phonePattern =
+        /^[0-9]{10}$/;
+
+
+    if (!phonePattern.test(phone)) {
+
+        alert(
+            "Please enter a valid 10-digit Mobile Number."
+        );
+
+        return false;
+
+    }
+
+
+    /* ADDRESS */
+
+    let address =
+        document.getElementById(
+            "address"
+        ).value.trim();
+
+
+    if (address.length < 5) {
+
+        alert(
+            "Please enter a valid Full Address."
+        );
+
+        return false;
+
+    }
+
+
+    /* CITY */
+
+    let city =
+        document.getElementById(
+            "city"
+        ).value;
+
+
+    if (city === "") {
+
+        alert(
+            "Please select your City."
+        );
+
+        return false;
+
+    }
+
+
+    /* PINCODE */
+
+    let pincode =
+        document.getElementById(
+            "pincode"
+        ).value.trim();
+
+
+    let pincodePattern =
+        /^[0-9]{6}$/;
+
+
+    if (!pincodePattern.test(pincode)) {
+
+        alert(
+            "Please enter a valid 6-digit Pincode."
+        );
+
+        return false;
+
+    }
+
+
+    return true;
+
+}
+
+</script>
+
+
+</body>
+
+</html>

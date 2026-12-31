@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Payment - Farm Tools</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/payment.css') }}">
+</head>
+<body>
+
+<div class="payment-box online-box">
+    <div class="icon">🔐</div>
+    <h1>Online Payment</h1>
+    <p class="subtitle">Choose a payment option.</p>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" onsubmit="return validatePayment()">
+
+        <div class="online-options">
+            <label class="payment-option">
+                <input type="radio" name="online_method" value="UPI Payment" onclick="showFields('upi', this)">
+                <span class="option-icon">📱</span>
+                <span>
+                    <strong>UPI Payment</strong>
+                    <small>Pay using a UPI ID.</small>
+                </span>
+            </label>
+
+            <label class="payment-option">
+                <input type="radio" name="online_method" value="Credit/Debit Card" onclick="showFields('card', this)">
+                <span class="option-icon">💳</span>
+                <span>
+                    <strong>Credit/Debit Card</strong>
+                    <small>Pay using your card.</small>
+                </span>
+            </label>
+
+            <label class="payment-option">
+                <input type="radio" name="online_method" value="Net Banking" onclick="showFields('netbanking', this)">
+                <span class="option-icon">🏦</span>
+                <span>
+                    <strong>Net Banking</strong>
+                    <small>Pay using your bank account.</small>
+                </span>
+            </label>
+        </div>
+
+        <div id="upiFields" class="extra-fields">
+            <label>UPI ID</label>
+            <input id="upiId" type="text" placeholder="example@upi">
+        </div>
+
+        <div id="cardFields" class="extra-fields">
+            <label>Card Number</label>
+            <input id="cardNumber" type="text" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456">
+
+            <label>Expiry Date</label>
+            <input id="expiry" type="text" maxlength="5" placeholder="MM/YY">
+
+            <label>CVV</label>
+            <input id="cvv" type="password" inputmode="numeric" maxlength="3" placeholder="***">
+        </div>
+
+        <div id="bankFields" class="extra-fields">
+            <label>Select Bank</label>
+            <select id="bank">
+                <option value="">-- Select Bank --</option>
+                <option>State Bank of India</option>
+                <option>HDFC Bank</option>
+                <option>ICICI Bank</option>
+                <option>Axis Bank</option>
+                <option>Bank of Maharashtra</option>
+            </select>
+        </div>
+
+        <p class="demo-note">
+            Demo payment page: no real money is charged and sensitive payment details are not stored.
+        </p>
+
+        <button class="primary-btn" type="submit">Pay Now</button>
+    </form>
+
+    <a class="back-link" href="{{ url_for('payment_method') }}">← Back to Payment Method</a>
+</div>
+
+<script>
+function clearFields() {
+    document.querySelectorAll(".extra-fields").forEach(function(field) {
+        field.style.display = "none";
+    });
+}
+
+function showFields(type, element) {
+    clearFields();
+
+    if (type === "upi") {
+        document.getElementById("upiFields").style.display = "block";
+    } else if (type === "card") {
+        document.getElementById("cardFields").style.display = "block";
+    } else if (type === "netbanking") {
+        document.getElementById("bankFields").style.display = "block";
+    }
+
+    document.querySelectorAll(".payment-option").forEach(function(item) {
+        item.classList.remove("selected");
+    });
+
+    element.closest(".payment-option").classList.add("selected");
+}
+
+function validatePayment() {
+    const selected = document.querySelector("input[name='online_method']:checked");
+
+    if (!selected) {
+        alert("Please select a payment option.");
+        return false;
+    }
+
+    if (selected.value === "UPI Payment") {
+        const upi = document.getElementById("upiId").value.trim();
+
+        if (!/^[A-Za-z0-9._-]+@[A-Za-z0-9.-]+$/.test(upi)) {
+            alert("Please enter a valid UPI ID.");
+            return false;
+        }
+    }
+
+    if (selected.value === "Credit/Debit Card") {
+        const card = document.getElementById("cardNumber").value.replace(/\s/g, "");
+        const expiry = document.getElementById("expiry").value.trim();
+        const cvv = document.getElementById("cvv").value.trim();
+
+        if (!/^\d{16}$/.test(card)) {
+            alert("Please enter a valid 16-digit card number.");
+            return false;
+        }
+
+        if (!/^\d{2}\/\d{2}$/.test(expiry)) {
+            alert("Please enter expiry date in MM/YY format.");
+            return false;
+        }
+
+        if (!/^\d{3}$/.test(cvv)) {
+            alert("Please enter a valid 3-digit CVV.");
+            return false;
+        }
+    }
+
+    if (selected.value === "Net Banking") {
+        if (document.getElementById("bank").value === "") {
+            alert("Please select your bank.");
+            return false;
+        }
+    }
+
+    return true;
+}
+
+clearFields();
+</script>
+</body>
+</html>

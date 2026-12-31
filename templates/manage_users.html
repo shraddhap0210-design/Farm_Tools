@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Manage Users</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',filename='css/admin.css') }}">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>🛠️ Farm Tools</h2>
+
+<ul>
+
+<li><a href="/admin/dashboard">Dashboard</a></li>
+
+<li><a href="/admin/products">Products</a></li>
+
+<li><a href="/admin/orders">Orders</a></li>
+
+<li><a href="/admin/users">Users</a></li>
+
+<li><a href="/admin/logout">Logout</a></li>
+
+</ul>
+
+</div>
+
+
+<div class="main">
+
+<h1>Registered Users</h1>
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Email</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for user in users %}
+
+<tr>
+
+<td>{{ user.id }}</td>
+
+<td>{{ user.name }}</td>
+
+<td>{{ user.email }}</td>
+
+<td>
+
+<a href="/admin/delete_user/{{ user.id }}">
+
+<button class="delete">
+
+Delete
+
+</button>
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+
+</html>

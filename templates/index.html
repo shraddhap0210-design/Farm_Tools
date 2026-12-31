@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Farm Tools Website</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+    body{
+        background-image: url(../static/images/ibg.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  min-height: 400px; 
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav>
+
+    <a href="{{ url_for('home') }}" class="logo">
+       🛠️ Farm Tools
+    </a>
+
+   <ul>
+
+    <li><a href="/">Home</a></li>
+
+    <li><a href="/products">Products</a></li>
+
+    <li><a href="/about">About Us</a></li>
+
+    <li><a href="/contact">Contact</a></li>
+
+    {% if session.get("user") %}
+
+        <li><a href="/my_orders">My Orders</a></li>
+
+        <li><a href="/profile">Profile</a></li>
+
+        <li><a href="/wishlist">❤️</a></li>
+
+        <li><a href="/cart">🛒 Cart</a></li>
+
+        <li><a href="/logout">Logout</a></li>
+
+    {% else %}
+
+        <li><a href="/login">Login</a></li>
+
+    {% endif %}
+
+</ul>
+
+</nav>
+
+<!-- Hero Section -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Smart Farming Starts With The Right Tools
+        </h1>
+
+        <p>
+            Get reliable and high-quality farming equipment
+            for better productivity.
+        </p>
+
+      <a href="/products" class="hero-btn">
+    Explore Products →
+</a>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- Featured Tools -->
+
+<section class="featured">
+
+<h2>Featured Farming Tools</h2>
+
+
+<div class="cards">
+
+
+<div class="card">
+
+<div class="icon">
+🚜
+</div>
+
+<h3>
+Tractor Tools
+</h3>
+
+<p>
+High quality tractor accessories
+for efficient farming.
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<div class="icon">
+🔧
+</div>
+
+<h3>
+Hand Tools
+</h3>
+
+<p>
+Durable tools for everyday
+agricultural work.
+</p>
+
+</div>
+
+
+
+
+<div class="card">
+
+<div class="icon">
+💧
+</div>
+
+<h3>
+Irrigation Tools
+</h3>
+
+<p>
+Modern irrigation equipment
+for smart farming.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+
+<!-- Why Choose Us -->
+
+<section class="why">
+
+<h2>
+Why Choose Us?
+</h2>
+
+
+<div class="cards">
+
+
+<div class="card">
+
+<div class="icon">
+✅
+</div>
+
+<h3>
+Quality Products
+</h3>
+
+<p>
+We provide reliable farming equipment.
+</p>
+
+</div>
+
+
+
+
+<div class="card">
+
+<div class="icon">
+💰
+</div>
+
+<h3>
+Affordable Prices
+</h3>
+
+<p>
+Best tools at reasonable prices.
+</p>
+
+</div>
+
+
+
+
+<div class="card">
+
+<div class="icon">
+🚚
+</div>
+
+<h3>
+Fast Service
+</h3>
+
+<p>
+Quick support and delivery.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- Footer -->
+
+<footer>
+
+<p>
+© 2026 Farm Tools Website | All Rights Reserved
+</p>
+
+</footer>
+
+
+</body>
+</html>

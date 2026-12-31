@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/admin.css') }}">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>🛠️ Farm Tools</h2>
+
+    <ul>
+
+        <li><a href="/admin/dashboard">🏠 Dashboard</a></li>
+
+        <li><a href="/admin/products">📦 Products</a></li>
+
+        <li><a href="/admin/add_product">➕ Add Product</a></li>
+
+        <li><a href="/admin/orders">🛒 Orders</a></li>
+
+        <li><a href="/admin/users">👤 Users</a></li>
+
+        <li><a href="/admin/logout">🚪 Logout</a></li>
+
+    </ul>
+
+</div>
+
+
+
+<div class="main">
+
+    <h1>
+
+        Welcome Admin 👋
+
+    </h1>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h2>
+
+                {{ total_products }}
+
+            </h2>
+
+            <p>
+
+                Total Products
+
+            </p>
+
+        </div>
+
+
+
+        <div class="card">
+
+            <h2>
+
+                {{ total_users }}
+
+            </h2>
+
+            <p>
+
+                Registered Users
+
+            </p>
+
+        </div>
+
+
+
+        <div class="card">
+
+            <h2>
+
+                {{ total_orders }}
+
+            </h2>
+
+            <p>
+
+                Total Orders
+
+            </p>
+
+        </div>
+
+
+
+        <div class="card">
+
+            <h2>
+
+                ₹{{ total_sales }}
+
+            </h2>
+
+            <p>
+
+                Total Sales
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>{% block title %}Farm Tools{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav>
+
+        <div class="logo">
+
+            <a href="/">
+           🛠️ Farm Tools
+            </a>
+
+        </div>
+
+
+        <ul>
+
+            <li>
+                <a href="/">Home</a>
+            </li>
+
+            <li>
+                <a href="/products">Products</a>
+            </li>
+
+            <li>
+                <a href="/about">About Us</a>
+            </li>
+
+            <li>
+                <a href="/contact">Contact</a>
+            </li>
+
+
+            {% if "user" in session %}
+
+                <li>
+                    <a href="/my_orders">My Orders</a>
+                </li>
+
+                <li>
+                    <a href="/profile">Profile</a>
+                </li>
+
+                <!-- Wishlist - Only Heart Symbol -->
+
+                <li>
+                    <a href="{{ url_for('wishlist') }}"
+                       title="Wishlist"
+                       class="wishlist-icon">
+                        ❤️
+                    </a>
+                </li>
+
+                <!-- Cart -->
+
+                <li>
+                    <a href="/cart">
+                        🛒 Cart
+                    </a>
+                </li>
+
+                <!-- Logout -->
+
+                <li>
+                    <a href="/logout">
+                        Logout
+                    </a>
+                </li>
+
+            {% else %}
+
+                <li>
+                    <a href="/login">
+                        Login
+                    </a>
+                </li>
+
+            {% endif %}
+
+        </ul>
+
+    </nav>
+
+
+    <!-- Page Content -->
+
+    {% block content %}
+
+    {% endblock %}
+
+
+</body>
+
+</html>

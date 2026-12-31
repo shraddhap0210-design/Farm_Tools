@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Method - Farm Tools</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/payment.css') }}">
+</head>
+<body>
+
+<div class="payment-box">
+    <div class="icon">💳</div>
+    <h1>Payment Method</h1>
+    <p class="subtitle">Select how you want to pay for your order.</p>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <label class="payment-option">
+            <input type="radio" name="payment_method" value="Cash on Delivery">
+            <span class="option-icon">💵</span>
+            <span>
+                <strong>Cash Payment</strong>
+                <small>Pay when your order is delivered.</small>
+            </span>
+        </label>
+
+        <label class="payment-option">
+            <input type="radio" name="payment_method" value="Online Payment">
+            <span class="option-icon">💳</span>
+            <span>
+                <strong>Online Payment</strong>
+                <small>Pay securely using UPI, card or net banking.</small>
+            </span>
+        </label>
+
+        <button class="primary-btn" type="submit">Continue</button>
+    </form>
+
+    <a class="back-link" href="{{ url_for('checkout') }}">← Back to Checkout</a>
+</div>
+
+<script>
+document.querySelectorAll(".payment-option").forEach(function(card) {
+    card.addEventListener("click", function() {
+        const radio = card.querySelector("input[type='radio']");
+        radio.checked = true;
+        document.querySelectorAll(".payment-option").forEach(function(item) {
+            item.classList.remove("selected");
+        });
+        card.classList.add("selected");
+    });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Successful</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/order_success.css') }}">
+</head>
+<body>
+
+<div class="success-box">
+    <div class="tick">✅</div>
+
+    <h1>Order Placed Successfully</h1>
+
+    <p>
+        Thank you for shopping with Farm Tools.
+        Your order has been received successfully.
+    </p>
+
+    {% if order_id %}
+        <div class="order-number">Order #{{ order_id }}</div>
+    {% endif %}
+
+    <p class="payment-detail">
+        Payment Method: <strong>{{ payment_method }}</strong>
+    </p>
+
+    <a href="{{ url_for('my_orders') }}" class="success-btn track-btn">
+        📦 Track Order
+    </a>
+
+    <a href="{{ url_for('products') }}" class="success-btn">
+        Continue Shopping
+    </a>
+</div>
+
+</body>
+</html>

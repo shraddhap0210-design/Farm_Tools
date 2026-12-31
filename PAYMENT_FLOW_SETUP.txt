@@ -1,0 +1,63 @@
+FARM TOOLS - PAYMENT FLOW UPDATE
+================================
+
+This project now has the following checkout flow:
+
+1. Checkout
+   -> Select saved/new delivery address
+   -> Click "Continue to Payment"
+
+2. Payment Method
+   -> Cash Payment
+   -> Online Payment
+
+3. Cash Payment
+   -> Order is created
+   -> Order Successful page
+   -> Track Order button
+   -> My Orders / Track Order page
+
+4. Online Payment
+   -> UPI Payment
+   -> Credit/Debit Card
+   -> Net Banking
+   -> Demo validation
+   -> Payment Successful page
+   -> Track Order button
+   -> My Orders / Track Order page
+
+IMPORTANT:
+- The online payment page is a DEMO payment flow. It does not connect to a real payment gateway.
+- Card number, CVV, UPI PIN etc. are not stored.
+- A separate order_payments table is created automatically by the Flask app.
+- The SQL dump also contains the order_payments table and addresses table.
+
+HOW TO RUN
+----------
+1. Copy the updated "farmtool" folder into your project location.
+2. Make sure XAMPP Apache and MySQL are running.
+3. Make sure the MySQL database is named "farmtools".
+4. Start the Flask app:
+       python app.py
+5. Open:
+       http://127.0.0.1:5000/
+
+DATABASE
+--------
+If your existing database already has the addresses table, no change is needed.
+The app automatically creates "order_payments" when the payment/order flow is used.
+
+If importing farmtools.sql into a fresh database, it includes addresses and order_payments.
+
+TEST FLOW
+---------
+Login
+ -> Add product to cart
+ -> Proceed To Checkout
+ -> Select address
+ -> Continue to Payment
+ -> Cash Payment OR Online Payment
+ -> For online: select UPI / Card / Net Banking
+ -> Payment Successful
+ -> Track Order
+ -> Order tracking page

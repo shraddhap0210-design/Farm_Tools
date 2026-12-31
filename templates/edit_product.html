@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Edit Product</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin.css') }}">
+
+</head>
+
+<body>
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <h2>🛠️ Farm Tools</h2>
+
+    <ul>
+
+        <li>
+            <a href="/admin/dashboard">
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="/admin/products">
+                Manage Products
+            </a>
+        </li>
+
+        <li>
+            <a href="/admin/add_product">
+                Add Product
+            </a>
+        </li>
+
+        <li>
+            <a href="/admin/orders">
+                Orders
+            </a>
+        </li>
+
+        <li>
+            <a href="/admin/users">
+                Users
+            </a>
+        </li>
+
+        <li>
+            <a href="/admin/logout">
+                Logout
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+    <h1>Edit Product</h1>
+
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          class="admin-form">
+
+
+        <!-- PRODUCT NAME -->
+
+        <input
+            type="text"
+            name="name"
+            value="{{ product.name }}"
+            placeholder="Product Name"
+            required>
+
+
+        <!-- PRICE -->
+
+        <input
+            type="number"
+            name="price"
+            value="{{ product.price }}"
+            placeholder="Price"
+            min="0"
+            required>
+
+
+        <!-- STOCK -->
+
+        <input
+            type="number"
+            name="stock"
+            value="{{ product.stock }}"
+            placeholder="Stock Quantity"
+            min="0"
+            required>
+
+
+        <!-- DESCRIPTION -->
+
+        <textarea
+            name="description"
+            placeholder="Product Description"
+            required>{{ product.description }}</textarea>
+
+
+        <!-- PRODUCT IMAGE -->
+
+        <input
+            type="file"
+            name="image"
+            accept="image/*">
+
+
+        <!-- UPDATE BUTTON -->
+
+        <button type="submit">
+            Update Product
+        </button>
+
+
+        <!-- BACK BUTTON -->
+
+        <a href="/admin/products" class="back-btn">
+            ← Back to Manage Products
+        </a>
+
+
+    </form>
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>My Profile</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/profile.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+    <!-- LEFT SIDE LOGO -->
+
+    <div class="logo">
+        <a href="/">🛠️ Farm Tools</a>
+    </div>
+
+
+    <!-- RIGHT SIDE NAVBAR -->
+
+    <ul>
+
+        <li>
+            <a href="/">Home</a>
+        </li>
+
+        <li>
+            <a href="/products">Products</a>
+        </li>
+
+        <li>
+            <a href="/about">About Us</a>
+        </li>
+
+        <li>
+            <a href="/contact">Contact</a>
+        </li>
+
+        {% if session.get("user") %}
+
+            <li>
+                <a href="/my_orders">My Orders</a>
+            </li>
+
+            <li>
+                <a href="/profile" class="active">Profile</a>
+            </li>
+
+            <li><a href="/wishlist">❤️</a></li>
+
+            <li>
+                <a href="/cart">🛒 Cart</a>
+            </li>
+
+            <li>
+                <a href="/logout">Logout</a>
+            </li>
+
+        {% else %}
+
+            <li>
+                <a href="/login">Login</a>
+            </li>
+
+        {% endif %}
+
+    </ul>
+
+</nav>
+
+
+<!-- PROFILE -->
+
+<div class="profile-container">
+
+    <div class="profile-card">
+
+
+        <!-- GREEN HEADER -->
+
+        <div class="profile-header">
+
+            <div class="profile-icon">
+                👤
+            </div>
+
+            <h1>{{ user.name }}</h1>
+
+            <p>Farm Tools Customer</p>
+
+        </div>
+
+
+        <!-- PROFILE INFORMATION -->
+
+        <div class="profile-details">
+
+            <h2>My Profile</h2>
+
+
+            <!-- NAME -->
+
+            <div class="detail-box">
+
+                <div class="detail-icon">
+                    👤
+                </div>
+
+                <div>
+
+                    <span>Name</span>
+
+                    <h3>{{ user.name }}</h3>
+
+                </div>
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="detail-box">
+
+                <div class="detail-icon">
+                    📧
+                </div>
+
+                <div>
+
+                    <span>Email Address</span>
+
+                    <h3>{{ user.email }}</h3>
+
+                </div>
+
+            </div>
+
+
+            <!-- PHONE NUMBER -->
+
+            <div class="detail-box">
+
+                <div class="detail-icon">
+                    📱
+                </div>
+
+                <div>
+
+                    <span>Phone Number</span>
+
+                    <h3>{{ user.phone }}</h3>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- BUTTONS -->
+
+        <div class="profile-buttons">
+
+            <a href="/products">
+
+                <button class="shopping-btn">
+                    🛍 Continue Shopping
+                </button>
+
+            </a>
+
+
+            <a href="/my_orders">
+
+                <button class="orders-btn">
+                    📦 My Orders
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>

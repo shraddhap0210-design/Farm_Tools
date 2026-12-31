@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Manage Orders</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',filename='css/admin.css') }}">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>🛠️ Farm Tools</h2>
+
+<ul>
+
+<li><a href="/admin/dashboard">Dashboard</a></li>
+
+<li><a href="/admin/products">Products</a></li>
+
+<li><a href="/admin/orders">Orders</a></li>
+
+<li><a href="/admin/users">Users</a></li>
+
+<li><a href="/admin/logout">Logout</a></li>
+
+</ul>
+
+</div>
+
+
+<div class="main">
+
+<h1>Manage Orders</h1>
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Customer</th>
+
+<th>Phone</th>
+
+<th>City</th>
+
+<th>Total</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for order in orders %}
+
+<tr>
+
+<td>{{ order.id }}</td>
+
+<td>{{ order.customer_name }}</td>
+
+<td>{{ order.phone }}</td>
+
+<td>{{ order.city }}</td>
+
+<td>₹{{ order.total_price }}</td>
+
+<td>
+
+{{ order.status }}
+
+</td>
+
+<td>
+
+<a href="/admin/update_order/{{ order.id }}/Pending">
+
+<button>Pending</button>
+
+</a>
+
+<a href="/admin/update_order/{{ order.id }}/Processing">
+
+<button>Processing</button>
+
+</a>
+
+<a href="/admin/update_order/{{ order.id }}/Delivered">
+
+<button>Delivered</button>
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+
+</html>

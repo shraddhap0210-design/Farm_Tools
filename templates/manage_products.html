@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Manage Products</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <h2>🛠️ Farm Tools</h2>
+
+    <ul>
+
+        <li>
+            <a href="/admin/dashboard">
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="/admin/products">
+                Manage Products
+            </a>
+        </li>
+
+        <li>
+            <a href="/admin/add_product">
+                Add Product
+            </a>
+        </li>
+
+        <li>
+            <a href="/admin/orders">
+                Orders
+            </a>
+        </li>
+
+        <li>
+            <a href="/admin/users">
+                Users
+            </a>
+        </li>
+
+        <li>
+            <a href="/admin/logout">
+                Logout
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<div class="main">
+
+    <h1>Manage Products</h1>
+
+
+    <!-- ================= PRODUCT TABLE ================= -->
+
+    <table>
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>Image</th>
+
+            <th>Name</th>
+
+            <th>Price</th>
+
+            <th>Stock</th>
+
+            <th>Action</th>
+
+        </tr>
+
+
+        {% for product in products %}
+
+        <tr>
+
+
+            <!-- ID -->
+
+            <td>
+                {{ product.id }}
+            </td>
+
+
+
+            <!-- IMAGE -->
+
+            <td>
+
+                <img
+                    src="{{ url_for('static', filename='images/' + product.image) }}"
+                    width="70"
+                    height="70"
+                    style="object-fit:contain;"
+                >
+
+            </td>
+
+
+
+            <!-- PRODUCT NAME -->
+
+            <td>
+                {{ product.name }}
+            </td>
+
+
+
+            <!-- PRICE -->
+
+            <td>
+                ₹{{ product.price }}
+            </td>
+
+
+
+            <!-- STOCK -->
+
+            <td>
+
+                {% if product.stock > 0 %}
+
+                    <span style="color:green; font-weight:bold;">
+                        {{ product.stock }}
+                    </span>
+
+                {% else %}
+
+                    <span style="color:red; font-weight:bold;">
+                        Out of Stock
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+
+
+            <!-- ACTION -->
+
+            <td>
+
+
+                <!-- EDIT -->
+
+                <a href="/admin/edit_product/{{ product.id }}">
+
+                    <button>
+                        Edit
+                    </button>
+
+                </a>
+
+
+
+                <!-- DELETE -->
+
+                <a href="/admin/delete_product/{{ product.id }}">
+
+                    <button class="delete">
+                        Delete
+                    </button>
+
+                </a>
+
+
+            </td>
+
+
+        </tr>
+
+        {% endfor %}
+
+
+    </table>
+
+
+</div>
+
+
+</body>
+
+</html>

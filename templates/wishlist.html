@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}My Wishlist{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/wishlist.css') }}">
+
+<div class="wishlist-container">
+
+    <h1>❤️ My Wishlist</h1>
+
+    {% if wishlist_items %}
+
+    <div class="wishlist-grid">
+
+        {% for item in wishlist_items %}
+
+        <div class="wishlist-card">
+
+            <div class="wishlist-image">
+
+                <img
+                    src="{{ url_for('static', filename='images/' + item.image) }}"
+                    alt="{{ item.name }}"
+                >
+
+            </div>
+
+            <div class="wishlist-info">
+
+                <h2>{{ item.name }}</h2>
+
+                <p class="price">
+                    ₹{{ item.price }}
+                </p>
+
+                {% if item.stock > 0 %}
+
+                    <p class="stock available">
+                        ✔ In Stock
+                    </p>
+
+                    <a
+                        href="{{ url_for('add_to_cart', id=item.id) }}"
+                        class="cart-btn"
+                    >
+                        🛒 Add to Cart
+                    </a>
+
+                {% else %}
+
+                    <p class="stock out">
+                        ❌ Out of Stock
+                    </p>
+
+                {% endif %}
+
+                <a
+                    href="{{ url_for('remove_from_wishlist', id=item.id) }}"
+                    class="remove-btn"
+                >
+                    🗑 Remove
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-wishlist">
+
+        <div class="empty-icon">❤️</div>
+
+        <h2>Your Wishlist is Empty</h2>
+
+        <p>
+            You haven't added any products to your wishlist yet.
+        </p>
+
+        <a
+            href="{{ url_for('products') }}"
+            class="shop-btn"
+        >
+            🛍 Continue Shopping
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

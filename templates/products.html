@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Farm Products</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/wishlist.css') }}">
+
+</head>
+
+
+<body>
+    <style>
+ body{
+        background-image: url(../static/images/product.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  min-height: 400px; 
+}
+</style>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <div class="logo">
+
+        <a href="/">
+            🛠️ Farm Tools
+        </a>
+
+    </div>
+
+
+    <ul>
+
+        <li>
+            <a href="/">Home</a>
+        </li>
+
+        <li>
+            <a href="/products">Products</a>
+        </li>
+
+        <li>
+            <a href="/about">About Us</a>
+        </li>
+
+        <li>
+            <a href="/contact">Contact</a>
+        </li>
+
+
+        {% if session.get("user") %}
+
+            <li>
+                <a href="/my_orders">My Orders</a>
+            </li>
+
+            <li>
+                <a href="/profile">Profile</a>
+            </li>
+
+            <li>
+                <a href="/wishlist">
+                    ❤️
+                </a>
+            </li>
+
+            <li>
+                <a href="/cart">
+                    🛒 Cart
+                </a>
+            </li>
+
+            <li>
+                <a href="/logout">Logout</a>
+            </li>
+
+        {% else %}
+
+            <li>
+                <a href="/login">Login</a>
+            </li>
+
+        {% endif %}
+
+    </ul>
+
+</nav>
+
+
+<!-- ================= PRODUCTS SECTION ================= -->
+
+<section>
+
+
+    <!-- FARMING PRODUCTS HEADING -->
+
+    <h2 style="
+        background-color: white;
+        width: fit-content;
+        margin: 40px auto 30px auto;
+        padding: 15px 35px;
+        border-radius: 8px;
+    ">
+
+        Our Farming Products
+
+    </h2>
+
+
+    <!-- SEARCH BAR -->
+
+    <div class="search-container">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Search farming products..."
+            onkeyup="searchProducts()"
+        >
+
+    </div>
+
+
+    <!-- PRODUCTS -->
+
+    <div class="cards">
+
+
+        {% for product in products %}
+
+
+        <div class="card" style="position: relative;">
+
+
+            <!-- WISHLIST SYMBOL -->
+
+            <a href="/add_to_wishlist/{{ product.id }}"
+               style="
+                    position: absolute;
+                    top: 10px;
+                    right: 10px;
+                    font-size: 25px;
+                    text-decoration: none;
+                    z-index: 10;
+               ">
+                ❤️
+            </a>
+
+
+            <!-- PRODUCT IMAGE -->
+
+            <a href="/product/{{ product.id }}">
+
+                <img
+                    src="{{ url_for('static', filename='images/' + product.image) }}"
+                    width="200"
+                    height="150"
+                    alt="{{ product.name }}"
+                >
+
+            </a>
+
+
+            <!-- PRODUCT NAME -->
+
+            <h3 class="product-name">
+
+                <a href="/product/{{ product.id }}">
+
+                    {{ product.name }}
+
+                </a>
+
+            </h3>
+
+
+            <!-- PRODUCT DESCRIPTION -->
+
+            <p class="product-description">
+
+                {{ product.description }}
+
+            </p>
+
+
+            <!-- PRICE -->
+
+            <h3>
+
+                ₹{{ product.price }}
+
+            </h3>
+
+
+            <!-- ADD TO CART -->
+
+            <a href="/add_to_cart/{{ product.id }}">
+
+                <button class="cart-btn">
+
+                    🛒 Add To Cart
+
+                </button>
+
+            </a>
+
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>
+        © 2026 Farm Tools Website
+    </p>
+
+</footer>
+
+
+<!-- ================= SEARCH JAVASCRIPT ================= -->
+
+<script>
+
+function searchProducts() {
+
+    let input =
+        document.getElementById("searchInput").value.toLowerCase();
+
+    let cards =
+        document.querySelectorAll(".card");
+
+
+    cards.forEach(function(card) {
+
+        let productName =
+            card.querySelector(".product-name")
+            .innerText
+            .toLowerCase();
+
+
+        let productDescription =
+            card.querySelector(".product-description")
+            .innerText
+            .toLowerCase();
+
+
+        if (
+            productName.includes(input) ||
+            productDescription.includes(input)
+        ) {
+
+            card.style.display = "block";
+
+        }
+
+        else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+}
+
+</script>
+
+
+</body>
+
+</html>

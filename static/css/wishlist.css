@@ -1,0 +1,300 @@
+/* =========================================================
+   WISHLIST PAGE
+   ========================================================= */
+
+.wishlist-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding-bottom: 50px;
+}
+
+
+/* =========================================================
+   TITLE
+   ========================================================= */
+
+.wishlist-container h1 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 35px;
+    color: #2e7d32;
+}
+
+
+/* =========================================================
+   WISHLIST GRID
+   ========================================================= */
+
+.wishlist-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(250px, 1fr)
+    );
+
+    gap: 25px;
+}
+
+
+/* =========================================================
+   WISHLIST CARD
+   ========================================================= */
+
+.wishlist-card {
+    background: #ffffff;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.12);
+
+    transition: 0.3s ease;
+}
+
+
+.wishlist-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+
+/* =========================================================
+   PRODUCT IMAGE
+   ========================================================= */
+
+.wishlist-image {
+    width: 100%;
+    height: 230px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f8f8f8;
+}
+
+
+.wishlist-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    padding: 10px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   PRODUCT INFO
+   ========================================================= */
+
+.wishlist-info {
+    padding: 20px;
+
+    text-align: center;
+}
+
+
+.wishlist-info h2 {
+    font-size: 20px;
+
+    margin: 5px 0 12px;
+
+    color: #333;
+}
+
+
+.price {
+    font-size: 22px;
+
+    font-weight: bold;
+
+    color: #2e7d32;
+
+    margin: 10px 0;
+}
+
+
+/* =========================================================
+   STOCK
+   ========================================================= */
+
+.stock {
+    font-size: 14px;
+
+    margin: 8px 0 15px;
+
+    font-weight: 600;
+}
+
+
+.available {
+    color: #2e7d32;
+}
+
+
+.out {
+    color: #d32f2f;
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.cart-btn,
+.remove-btn {
+    display: block;
+
+    width: 100%;
+
+    padding: 11px 0;
+
+    margin-top: 10px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    box-sizing: border-box;
+
+    transition: 0.3s ease;
+}
+
+
+/* ADD TO CART */
+
+.cart-btn {
+    background: #2e7d32;
+
+    color: white;
+}
+
+
+.cart-btn:hover {
+    background: #1b5e20;
+}
+
+
+/* REMOVE */
+
+.remove-btn {
+    background: #ffebee;
+
+    color: #d32f2f;
+
+    border: 1px solid #ffcdd2;
+}
+
+
+.remove-btn:hover {
+    background: #d32f2f;
+
+    color: white;
+}
+
+
+/* =========================================================
+   EMPTY WISHLIST
+   ========================================================= */
+
+.empty-wishlist {
+    background: white;
+
+    max-width: 600px;
+
+    margin: 60px auto;
+
+    padding: 50px 30px;
+
+    text-align: center;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+
+.empty-icon {
+    font-size: 65px;
+
+    margin-bottom: 15px;
+}
+
+
+.empty-wishlist h2 {
+    color: #333;
+
+    margin-bottom: 10px;
+}
+
+
+.empty-wishlist p {
+    color: #777;
+
+    margin-bottom: 25px;
+}
+
+
+/* CONTINUE SHOPPING */
+
+.shop-btn {
+    display: inline-block;
+
+    padding: 12px 25px;
+
+    background: #2e7d32;
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 8px;
+
+    font-weight: bold;
+
+    transition: 0.3s ease;
+}
+
+
+.shop-btn:hover {
+    background: #1b5e20;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .wishlist-container {
+        width: 94%;
+        margin-top: 25px;
+    }
+
+    .wishlist-container h1 {
+        font-size: 26px;
+    }
+
+    .wishlist-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wishlist-image {
+        height: 200px;
+    }
+
+}

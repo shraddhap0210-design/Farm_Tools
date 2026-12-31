@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Register - FarmTools</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="register-page">
+
+        <div class="register-box">
+
+            <h2>Register</h2>
+
+            <p class="register-subtitle">
+                Create your FarmTools account
+            </p>
+
+
+            <!-- ================= REGISTER FORM ================= -->
+
+            <form action="/signup"
+                  method="POST"
+                  onsubmit="return validateForm()">
+
+
+                <!-- FULL NAME -->
+
+                <div class="register-form-group">
+
+                    <label for="name">
+                        Full Name
+                    </label>
+
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           placeholder="Enter your full name"
+                           autocomplete="name">
+
+                    <span id="nameError"
+                          class="register-error">
+                    </span>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="register-form-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="Enter your email"
+                           autocomplete="email">
+
+                    <span id="emailError"
+                          class="register-error">
+                    </span>
+
+                </div>
+
+
+                <!-- PHONE NUMBER -->
+
+                <div class="register-form-group">
+
+                    <label for="phone">
+                        Phone Number
+                    </label>
+
+                    <input type="text"
+                           id="phone"
+                           name="phone"
+                           maxlength="10"
+                           minlength="10"
+                           placeholder="Enter 10 digit mobile number"
+                           inputmode="numeric"
+                           autocomplete="tel">
+
+                    <span id="phoneError"
+                          class="register-error">
+                    </span>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="register-form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Create a password"
+                           autocomplete="new-password">
+
+                    <span id="passwordError"
+                          class="register-error">
+                    </span>
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="register-form-group">
+
+                    <label for="confirm_password">
+                        Confirm Password
+                    </label>
+
+                    <input type="password"
+                           id="confirm_password"
+                           name="confirm_password"
+                           placeholder="Confirm your password"
+                           autocomplete="new-password">
+
+                    <span id="confirmError"
+                          class="register-error">
+                    </span>
+
+                </div>
+
+
+                <!-- REGISTER BUTTON -->
+
+                <button type="submit"
+                        class="register-btn">
+
+                    Create Account
+
+                </button>
+
+            </form>
+
+
+            <!-- LOGIN -->
+
+            <p class="register-login-link">
+
+                Already have an account?
+
+                <a href="/login">
+                    Login
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= VALIDATION ================= -->
+
+    <script>
+
+        function validateForm() {
+
+            let valid = true;
+
+
+            // ================= GET VALUES =================
+
+            let name =
+                document.getElementById("name").value.trim();
+
+            let email =
+                document.getElementById("email").value.trim();
+
+            let phone =
+                document.getElementById("phone").value.trim();
+
+            let password =
+                document.getElementById("password").value;
+
+            let confirmPassword =
+                document.getElementById("confirm_password").value;
+
+
+            // ================= CLEAR ERRORS =================
+
+            document.getElementById("nameError").innerHTML = "";
+
+            document.getElementById("emailError").innerHTML = "";
+
+            document.getElementById("phoneError").innerHTML = "";
+
+            document.getElementById("passwordError").innerHTML = "";
+
+            document.getElementById("confirmError").innerHTML = "";
+
+
+            // ================= NAME VALIDATION =================
+
+            let namePattern = /^[A-Za-z ]+$/;
+
+
+            if (name === "") {
+
+                document.getElementById("nameError").innerHTML =
+                    "Please enter your name.";
+
+                valid = false;
+
+            }
+
+            else if (name.length < 3) {
+
+                document.getElementById("nameError").innerHTML =
+                    "Name must contain at least 3 characters.";
+
+                valid = false;
+
+            }
+
+            else if (!namePattern.test(name)) {
+
+                document.getElementById("nameError").innerHTML =
+                    "Name should contain only letters.";
+
+                valid = false;
+
+            }
+
+
+            // ================= EMAIL VALIDATION =================
+
+            let emailPattern =
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+            if (email === "") {
+
+                document.getElementById("emailError").innerHTML =
+                    "Please enter your email.";
+
+                valid = false;
+
+            }
+
+            else if (!emailPattern.test(email)) {
+
+                document.getElementById("emailError").innerHTML =
+                    "Please enter a valid email.";
+
+                valid = false;
+
+            }
+
+
+            // ================= PHONE VALIDATION =================
+
+            let phonePattern =
+                /^[6-9][0-9]{9}$/;
+
+
+            if (phone === "") {
+
+                document.getElementById("phoneError").innerHTML =
+                    "Please enter your phone number.";
+
+                valid = false;
+
+            }
+
+            else if (!phonePattern.test(phone)) {
+
+                document.getElementById("phoneError").innerHTML =
+                    "Enter a valid 10 digit mobile number.";
+
+                valid = false;
+
+            }
+
+
+            // ================= PASSWORD VALIDATION =================
+
+            if (password === "") {
+
+                document.getElementById("passwordError").innerHTML =
+                    "Please enter a password.";
+
+                valid = false;
+
+            }
+
+            else if (password.length < 8) {
+
+                document.getElementById("passwordError").innerHTML =
+                    "Password must be at least 8 characters.";
+
+                valid = false;
+
+            }
+
+
+            // ================= CONFIRM PASSWORD =================
+
+            if (confirmPassword === "") {
+
+                document.getElementById("confirmError").innerHTML =
+                    "Please confirm your password.";
+
+                valid = false;
+
+            }
+
+            else if (password !== confirmPassword) {
+
+                document.getElementById("confirmError").innerHTML =
+                    "Passwords do not match.";
+
+                valid = false;
+
+            }
+
+
+            // ================= FINAL RESULT =================
+
+            return valid;
+
+        }
+
+    </script>
+
+</body>
+
+</html>

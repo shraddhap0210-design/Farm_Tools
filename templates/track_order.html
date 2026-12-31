@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order #{{ order.id }} - Farm Tools</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/track_order.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <div class="logo"><a href="/">🛠️ Farm Tools</a></div>
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/products">Products</a></li>
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/my_orders">My Orders</a></li>
+        <li><a href="/profile">Profile</a></li>
+        <li><a href="/cart">🛒 Cart</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="track-container">
+
+    <div class="track-card">
+        <h1>Track Order</h1>
+        <h2>📦 Order #{{ order.id }}</h2>
+
+        <div class="summary">
+            <div><b>Order Date</b><span>{{ order.order_date }}</span></div>
+            <div><b>Total Amount</b><span>₹{{ order.total_price }}</span></div>
+            <div><b>Payment</b><span>{{ order.payment_method or "Not available" }}</span></div>
+            <div><b>Payment Status</b><span>{{ order.payment_status or "Pending" }}</span></div>
+        </div>
+
+        {% set current_status = order.status or "Pending" %}
+
+        <div class="timeline">
+
+            <div class="step active">
+                <div class="circle">✓</div>
+                <div>
+                    <strong>Order Placed</strong>
+                    <p>Your order has been received.</p>
+                </div>
+            </div>
+
+            <div class="line {% if current_status in ['Processing', 'Shipped', 'Delivered'] %}active-line{% endif %}"></div>
+
+            <div class="step {% if current_status in ['Processing', 'Shipped', 'Delivered'] %}active{% endif %}">
+                <div class="circle">✓</div>
+                <div>
+                    <strong>Processing</strong>
+                    <p>Your order is being prepared.</p>
+                </div>
+            </div>
+
+            <div class="line {% if current_status in ['Shipped', 'Delivered'] %}active-line{% endif %}"></div>
+
+            <div class="step {% if current_status in ['Shipped', 'Delivered'] %}active{% endif %}">
+                <div class="circle">✓</div>
+                <div>
+                    <strong>Shipped</strong>
+                    <p>Your order is on the way.</p>
+                </div>
+            </div>
+
+            <div class="line {% if current_status == 'Delivered' %}active-line{% endif %}"></div>
+
+            <div class="step {% if current_status == 'Delivered' %}active{% endif %}">
+                <div class="circle">✓</div>
+                <div>
+                    <strong>Delivered</strong>
+                    <p>Your order has been delivered.</p>
+                </div>
+            </div>
+
+        </div>
+
+        {% if order_items %}
+        <div class="ordered-products">
+            <h3>🛠️ Ordered Products</h3>
+
+            {% for item in order_items %}
+            <div class="ordered-product-row">
+                <div>
+                    <strong>{{ item.product_name }}</strong>
+                    <span>{{ item.quantity }} piece{% if item.quantity != 1 %}s{% endif %}</span>
+                    <span>₹{{ item.price }}</span>
+                </div>
+
+                {% if current_status == "Delivered" %}
+                    <a href="{{ url_for('product_detail', id=item.product_id) }}#reviews"
+                       class="rate-product-btn">
+                        {% if item.user_review %}
+                            ⭐ {{ item.user_review.rating }}/5 - Update Rating
+                        {% else %}
+                            ⭐ Rate Product
+                        {% endif %}
+                    </a>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if current_status == "Cancelled" %}
+            <div class="cancelled-box">
+                ❌ This order has been cancelled.
+            </div>
+        {% endif %}
+
+        <div class="delivery-details">
+            <h3>Delivery Address</h3>
+            <p><b>{{ order.customer_name }}</b></p>
+            <p>{{ order.address }}</p>
+            <p>{{ order.city }} - {{ order.pincode }}</p>
+            <p>📞 {{ order.phone }}</p>
+        </div>
+
+        <div class="actions">
+            <a href="{{ url_for('my_orders') }}" class="secondary-btn">← My Orders</a>
+            <a href="{{ url_for('products') }}" class="primary-btn">Continue Shopping</a>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

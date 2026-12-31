@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Cart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/cart.css') }}">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <div class="logo">
+        <a href="/">🛠️ Farm Tools</a>
+    </div>
+
+    <ul>
+
+        <li><a href="/">Home</a></li>
+
+        <li><a href="/products">Products</a></li>
+
+        <li><a href="/about">About Us</a></li>
+
+        <li><a href="/contact">Contact</a></li>
+
+        {% if session.get("user") %}
+
+            <li><a href="/my_orders">My Orders</a></li>
+
+            <li><a href="/profile">Profile</a></li>
+
+            <li><a href="/wishlist">❤️</a></li>
+
+            <li><a href="/cart">🛒 Cart</a></li>
+
+            <li><a href="/logout">Logout</a></li>
+
+        {% else %}
+
+            <li><a href="/login">Login</a></li>
+
+        {% endif %}
+
+    </ul>
+
+</nav>
+
+
+<!-- ================= TITLE ================= -->
+
+<h1>My Shopping Cart</h1>
+
+
+<!-- ================= CART ================= -->
+
+<div class="cart-container">
+
+{% if items %}
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>Image</th>
+                <th>Product Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Final Price</th>
+                <th>Action</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for item in items %}
+
+            <tr>
+
+                <!-- IMAGE -->
+                <td>
+                    <img
+                        src="{{ url_for('static', filename='images/' + item.image) }}"
+                        class="product-image"
+                        alt="{{ item.product_name }}">
+                </td>
+
+
+                <!-- NAME -->
+                <td>
+                    {{ item.product_name }}
+                </td>
+
+
+                <!-- PRICE -->
+                <td>
+                    ₹{{ item.price }}
+                </td>
+
+
+                <!-- QUANTITY -->
+                <td>
+
+                    <div class="quantity-box">
+
+                        {% if item.quantity > 1 %}
+
+                            <a href="{{ url_for('decrease_quantity', id=item.id) }}">
+                                <button type="button" class="qty-btn">−</button>
+                            </a>
+
+                        {% else %}
+
+                            <button type="button"
+                                    class="qty-btn disabled"
+                                    disabled>
+                                −
+                            </button>
+
+                        {% endif %}
+
+
+                        <span class="quantity">
+                            {{ item.quantity }}
+                        </span>
+
+
+                        {% if item.quantity < item.stock %}
+
+                            <a href="{{ url_for('increase_quantity', id=item.id) }}">
+                                <button type="button" class="qty-btn">+</button>
+                            </a>
+
+                        {% else %}
+
+                            <button type="button"
+                                    class="qty-btn disabled"
+                                    disabled
+                                    title="Maximum stock reached">
+                                +
+                            </button>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="stock-text">
+                        Available Stock:
+                        <strong>{{ item.stock }}</strong>
+                    </div>
+
+
+                    {% if item.stock == 0 %}
+
+                        <div class="stock-limit">
+                            Out of stock
+                        </div>
+
+                    {% elif item.quantity >= item.stock %}
+
+                        <div class="stock-limit">
+                            Maximum available quantity reached
+                        </div>
+
+                    {% endif %}
+
+                </td>
+
+
+                <!-- FINAL PRICE -->
+                <td>
+                    ₹{{ item.price * item.quantity }}
+                </td>
+
+
+                <!-- REMOVE -->
+                <td>
+                    <a href="{{ url_for('remove_cart', id=item.id) }}">
+                        <button type="button" class="remove-btn">
+                            Remove
+                        </button>
+                    </a>
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+
+    <!-- TOTAL -->
+
+    <div class="cart-total">
+
+        <h2>
+            Grand Total : ₹{{ total }}
+        </h2>
+
+        <a href="{{ url_for('checkout') }}">
+            <button type="button" class="checkout-btn">
+                Proceed To Checkout
+            </button>
+        </a>
+
+    </div>
+
+
+{% else %}
+
+    <div class="empty-cart-box">
+
+        <h2 class="empty-cart">
+            Your cart is empty.
+        </h2>
+
+        <a href="{{ url_for('products') }}">
+            <button type="button" class="continue-btn">
+                Continue Shopping
+            </button>
+        </a>
+
+    </div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
